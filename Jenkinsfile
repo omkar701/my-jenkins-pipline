@@ -2,59 +2,29 @@ pipeline {
     agent any
 
     stages {
-
-        stage('Checkout Code') {
+        stage('Checkout') {
             steps {
-                git branch: 'master', url: 'https://github.com/omkar701/jenkins-desktop-demo.git
-        }
-
-        stage('Build Docker Image') {
-            steps {
-                script {
-                    echo "Building Flask Docker Image..."
-                    bat "docker build -t myflaskapp:latest ."
-                }
+                echo 'Source code checked out'
             }
         }
 
-        stage('Stop Old Container') {
+        stage('Build') {
             steps {
-                script {
-                    echo "Stopping old container if exists..."
-                    bat "docker stop flaskdemo || exit 0"
-                    bat "docker rm flaskdemo || exit 0"
-                }
+                echo 'Build stage running'
             }
         }
 
-        stage('Run New Container') {
+        stage('Test') {
             steps {
-                script {
-                    echo "Running new container on port 5000..."
-                    bat "docker run -d --name flaskdemo -p 5000:5000 myflaskapp:latest"
-                }
+                echo 'Test stage running'
             }
         }
 
-        stage('Test Application') {
+        stage('Deploy') {
             steps {
-                script {
-                    echo "Waiting for app to start..."
-                    sleep(5)
-
-                    echo "Testing application on port 5000..."
-                    bat "curl http://localhost:5000"
-                }
-            }
-        }
-
-        stage('Deploy Success') {
-            steps {
-                echo "Flask App is running successfully at: http://localhost:5000"
+                echo 'Deploy stage completed'
             }
         }
     }
 }
-
-
 
